@@ -3,10 +3,10 @@
 ILIAS cron job plugin to import users from VEDA (https://www.veda.net)
 
 **Minimum ILIAS Version:**
-10.0
+11.0
 
 **Maximum ILIAS Version:**
-10.99
+11.99
 
 **Supported Languages:**
 English
@@ -29,4 +29,9 @@ Clone plugin from github:
 ```shell
 git clone -b 10 https://github.com/leifos-gmbh/VedaConnector.git
 ```
+Run composer in the plugin directory:
+```shell
+php composer.phar install
+```
+
 Install and Activate it in the ILIAS Administration - Plugins.

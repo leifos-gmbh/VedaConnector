@@ -2,3 +2,6 @@
 /backup/
 /test_data/
 /tmp
+/vendor/
+/vendor/composer/vendor
+/composer.lock

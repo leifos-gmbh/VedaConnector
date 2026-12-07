@@ -11,7 +11,7 @@ use Leifos\VedaConnector\I\CourseStatus\DB\Element\Type;
 
 interface HandlerInterface
 {
-    public const TABLE_NAME = 'cron_crnhk_vedaimp_crs';
+    public const string TABLE_NAME = 'cron_crnhk_vedaimp_crs';
 
     public function update(
         CourseDBElementInterface $element

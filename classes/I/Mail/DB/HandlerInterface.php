@@ -9,7 +9,7 @@ use Leifos\VedaConnector\I\Mail\DB\Element\HandlerInterface as MailDBElementInte
 
 interface HandlerInterface
 {
-    public const TABLE_NAME = 'cron_crnhk_vedaimp_ml';
+    public const string TABLE_NAME = 'cron_crnhk_vedaimp_ml';
 
     public function lookupAll() : MailDBElementCollectionInterface;
 

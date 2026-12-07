@@ -19,16 +19,15 @@ class Handler implements HandlerInterface
         protected SettingsInterface $settings,
         protected ilLogger $logger
     ) {
-        $this->logger->debug('Set log level to: ' . $settings->readAsInt(SettingsName::LOGLEVEL));
+        $log_level = $settings->readAsInt(SettingsName::LOGLEVEL);
+        $log_file = $settings->read(SettingsName::LOGFILE);
+        $log_level = ($log_level === 0) ? 100 : $log_level;
+        $this->logger->debug('Set log level to: ' . $log_level);
         if (
-            $settings->readAsInt(SettingsName::LOGLEVEL) != ilLogLevel::OFF &&
-            strcmp($settings->read(SettingsName::LOGFILE), '') != 0
+            $log_level != ilLogLevel::OFF &&
+            strcmp($log_file, '') != 0
         ) {
-            $stream_handler = new StreamHandler(
-                $settings->read(SettingsName::LOGFILE),
-                $settings->readAsInt(SettingsName::LOGLEVEL),
-                true
-            );
+            $stream_handler = new StreamHandler($log_file, $log_level, true);
             $default_format = "[%suid%] [%datetime%] %channel%.%level_name%: %message% %context% %extra%\n";
             $line_formatter = new ilLineFormatter($default_format, 'Y-m-d H:i:s.u', true, true);
             $stream_handler->setFormatter($line_formatter);
@@ -36,7 +35,7 @@ class Handler implements HandlerInterface
         }
         foreach ($this->logger->getLogger()->getHandlers() as $handler) {
             if (!$handler instanceof NullHandler) {
-                $handler->setLevel($settings->readAsInt(SettingsName::LOGLEVEL));
+                $handler->setLevel($log_level);
             }
         }
     }

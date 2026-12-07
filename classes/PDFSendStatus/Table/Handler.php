@@ -80,9 +80,9 @@ class Handler implements HandlerInterface
             return;
         }
         $this->table = $this->ui_services->factory()->table()->data(
+            $this->data_retrieval,
             $this->lang->pluginTxt(HandlerInterface::LNG_TABLE_NAME),
-            $this->getColumns(),
-            $this->data_retrieval
+            $this->getColumns()
         )
             ->withId(HandlerInterface::TABLE_ID)
             ->withActions($this->getActions())

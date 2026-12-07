@@ -48,11 +48,11 @@ use Leifos\VedaConnector\I\Utils\HandlerInterface as UtilsInterface;
 
 class CourseImport implements CourseImportInterface
 {
-    protected const CP_INFO_AUSBILDUNGSGANG = 1;
-    protected const CP_INFO_AUSBILDUNGSZUG = 2;
-    protected const CP_INFO_NAME = 3;
-    protected const COPY_ACTION_COPY = 'COPY';
-    protected const COPY_ACTION_LINK = 'LINK';
+    protected const int CP_INFO_AUSBILDUNGSGANG = 1;
+    protected const int CP_INFO_AUSBILDUNGSZUG = 2;
+    protected const int CP_INFO_NAME = 3;
+    protected const string COPY_ACTION_COPY = 'COPY';
+    protected const string COPY_ACTION_LINK = 'LINK';
 
     public function __construct(
         protected ilObjUser $user,

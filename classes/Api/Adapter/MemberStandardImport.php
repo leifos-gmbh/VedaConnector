@@ -34,8 +34,8 @@ use Leifos\VedaConnector\I\Utils\HandlerInterface as UtilsInterface;
 
 class MemberStandardImport implements MemberStandardImportInterface
 {
-    protected const REGULAR = 'REGULAER';
-    protected const TEMPORARY = 'TEMPORAER';
+    protected const string REGULAR = 'REGULAER';
+    protected const string TEMPORARY = 'TEMPORAER';
 
     /**
      * @var int[]
@@ -247,10 +247,10 @@ class MemberStandardImport implements MemberStandardImportInterface
                 $this->logger->warning('Found invalid tutor: ' . $tutor_id);
                 continue;
             }
-            $udf_data = $tutor->getUserDefinedData();
-            $tutor_oid = $udf_data['f_' . $this->settings->read(SettingsName::UDF_TUTOR_ID)] ?? '';
-            $companion_oid = $udf_data['f_' . $this->settings->read(SettingsName::UDF_COMPANION_ID)] ?? '';
-            $supervisor_oid = $udf_data['f_' . $this->settings->read(SettingsName::UDF_SUPERVISOR_ID)] ?? '';
+
+            $tutor_oid = $tutor->getProfileData()->getAdditionalFieldByIdentifier($this->settings->read(SettingsName::UDF_TUTOR_ID)) ?? '';
+            $companion_oid = $tutor->getProfileData()->getAdditionalFieldByIdentifier($this->settings->read(SettingsName::UDF_COMPANION_ID)) ?? '';
+            $supervisor_oid = $tutor->getProfileData()->getAdditionalFieldByIdentifier($this->settings->read(SettingsName::UDF_SUPERVISOR_ID)) ?? '';
 
             if (!$tutor_oid && !$companion_oid && !$supervisor_oid) {
                 $this->logger->warning('Ignoring tutor without tutor_oid: ' . $tutor->getLogin());

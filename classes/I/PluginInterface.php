@@ -8,9 +8,9 @@ use ilTemplate;
 
 interface PluginInterface
 {
-    public const PNAME = 'VedaConnector';
+    public const string PNAME = 'VedaConnector';
 
-    public const PLUGIN_ID = 'vedaimp';
+    public const string PLUGIN_ID = 'vedaimp';
 
     public function getDirectory(): string;
 

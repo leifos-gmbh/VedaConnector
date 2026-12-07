@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
-use ILIAS\Cron\Schedule\CronJobScheduleType;
+use ILIAS\Cron\CronJob;
+use ILIAS\Cron\Job\JobManager;
+use ILIAS\Cron\Job\Schedule\JobScheduleType;
+use ILIAS\Cron\Job\JobResult;
 use ILIAS\DI\Exceptions\Exception;
 use Leifos\VedaConnector\Factory as VedaFactory;
 use Leifos\VedaConnector\I\FactoryInterface as VedaFactoryInterface;
@@ -14,12 +17,12 @@ use Leifos\VedaConnector\I\Settings\Name;
 /**
  * @ilCtrl_isCalledBy ilVedaConnectorCertificateCronJob: ilObjComponentSettingsGUI
  */
-class ilVedaConnectorCertificateCronJob extends ilCronJob
+class ilVedaConnectorCertificateCronJob extends CronJob
 {
-    public const JOB_ID = 'vedaimp_cert';
+    public const string JOB_ID = 'vedaimp_cert';
 
     protected VedaFactoryInterface $veda_factory;
-    protected ilCronManager $cron_manager;
+    protected JobManager $cron_manager;
 
     public function __construct()
     {
@@ -53,9 +56,9 @@ class ilVedaConnectorCertificateCronJob extends ilCronJob
         return true;
     }
 
-    public function getDefaultScheduleType(): CronJobScheduleType
+    public function getDefaultScheduleType(): JobScheduleType
     {
-        return CronJobScheduleType::SCHEDULE_TYPE_IN_MINUTES;;
+        return JobScheduleType::IN_MINUTES;;
     }
 
     public function getDefaultScheduleValue(): ?int
@@ -63,7 +66,7 @@ class ilVedaConnectorCertificateCronJob extends ilCronJob
         return $this->veda_factory->settings()->handler()->readAsInt(Name::CRON_INTERVAL);
     }
 
-    public function run(): ilCronJobResult
+    public function run(): JobResult
     {
         $logger = $this->veda_factory->logger()->handler();
         $elearning_plattform_api = $this->veda_factory->api()->eLearningPlattform()->handler();
@@ -102,8 +105,8 @@ class ilVedaConnectorCertificateCronJob extends ilCronJob
                     ->withErrorCode(ErrorCode::CONTENT_COULD_NOT_BE_CREATED)
                     ->withSendStatus(SendStatus::NOT_SEND);
                 $pdf_send_status_db->updateByElement($pdf_send_status);
-                $result = new ilCronJobResult();
-                $result->setStatus(ilCronJobResult::STATUS_CRASHED);
+                $result = new JobResult();
+                $result->setStatus(JobResult::STATUS_CRASHED);
                 $result->setMessage($e->getMessage());
                 $this->veda_factory->logger()->handler()->warning(sprintf('Certificate send failed with message: %s', $e->getMessage()));
                 return $result;
@@ -128,16 +131,16 @@ class ilVedaConnectorCertificateCronJob extends ilCronJob
                     ->withErrorCode(ErrorCode::COULD_NOT_BE_SEND)
                     ->withSendStatus(SendStatus::NOT_SEND);
                 $pdf_send_status_db->updateByElement($pdf_send_status);
-                $result = new ilCronJobResult();
-                $result->setStatus(ilCronJobResult::STATUS_CRASHED);
+                $result = new JobResult();
+                $result->setStatus(JobResult::STATUS_CRASHED);
                 $result->setMessage($this->veda_factory->plugin()->txt('cron_job_cert_info_connection_error'));
                 $this->veda_factory->logger()->handler()->warning('Certificate send failed.');
                 return $result;
             }
         }
         $logger->debug(sprintf('SUMMARY: Send/Generated %s certificates', $send_counter));
-        $result = new ilCronJobResult();
-        $result->setStatus(ilCronJobResult::STATUS_OK);
+        $result = new JobResult();
+        $result->setStatus(JobResult::STATUS_OK);
         return $result;
     }
 }

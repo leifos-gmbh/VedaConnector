@@ -19,7 +19,7 @@ class Handler implements UserDBInterface
     /**
      * @var string
      */
-    private const TABLE_NAME = 'cron_crnhk_vedaimp_us';
+    private const string TABLE_NAME = 'cron_crnhk_vedaimp_us';
 
     public function __construct(
         protected UserDBElementFactoryInterface $element_factory,

@@ -21,7 +21,7 @@ use Leifos\VedaConnector\I\Settings\Name as SettingsName;
 
 class Handler implements HandlerInterface
 {
-    public const COURSE_CREATION_FAILED = 'Synchronisierung des Ausbildungszugs fehlgeschlagen.';
+    public const string COURSE_CREATION_FAILED = 'Synchronisierung des Ausbildungszugs fehlgeschlagen.';
 
     protected string $plattform_id;
 

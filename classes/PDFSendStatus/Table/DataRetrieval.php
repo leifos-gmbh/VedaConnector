@@ -35,8 +35,9 @@ class DataRetrieval implements DataRetrievalInterface
         array $visible_column_ids,
         Range $range,
         Order $order,
-        ?array $filter_data,
-        ?array $additional_parameters
+        mixed $additional_viewcontrol_data,
+        mixed $filter_data,
+        mixed $additional_parameters
     ): Generator {
         $key = $this->pdf_send_status_db_key_factory->handler()
             ->withRange($range)
@@ -69,8 +70,9 @@ class DataRetrieval implements DataRetrievalInterface
     }
 
     public function getTotalRowCount(
-        ?array $filter_data,
-        ?array $additional_parameters
+        mixed $additional_viewcontrol_data,
+        mixed $filter_data,
+        mixed $additional_parameters
     ): ?int {
         return $this->pdf_send_status_db->getByKey($this->pdf_send_status_db_key_factory->createKeyForAllElements())->count();
     }

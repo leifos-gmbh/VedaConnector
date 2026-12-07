@@ -3,23 +3,25 @@
 declare(strict_types=1);
 
 use Leifos\VedaConnector\I\PluginInterface;
+use ILIAS\Cron\CronHookPlugin;
+use ILIAS\Cron\CronJob;
 
-class ilVedaConnectorPlugin extends ilCronHookPlugin implements ilAppEventListener, PluginInterface
+class ilVedaConnectorPlugin extends CronHookPlugin implements ilAppEventListener, PluginInterface
 {
-    protected const COURSE_SERVICE = 'components/ILIAS/Course';
-    protected const USER_SERVICE = 'components/ILIAS/User';
-    protected const OBJECT_SERVICE = 'components/ILIAS/ILIASObject';
-    protected const TRACKING_SERVICE = 'components/ILIAS/Tracking';
-    protected const CERTIFICATE_SERVICE = 'components/ILIAS/Certificate';
-    protected const EVENT_UPDATE_PASSWORD = 'passwordChanged';
-    protected const EVENT_CERTIFICATE_ISSUED = 'certificateIssued';
-    protected const EVENT_DELETE_USER = 'deleteUser';
-    protected const EVENT_AFTER_CLONING = 'afterCloning';
-    protected const EVENT_AFTER_CLONING_DEPENDENCIES = 'afterCloningDependencies';
-    protected const EVENT_UPDATE_STATUS = 'updateStatus';
-    protected const EVENT_PASSED_COURSE = 'participantHasPassedCourse';
-    protected const EVENT_ADD_PARTICIPANT = 'addParticipant';
-    protected const EVENT_ASSIGN_USER = 'assignUser';
+    protected const string COURSE_SERVICE = 'components/ILIAS/Course';
+    protected const string USER_SERVICE = 'components/ILIAS/User';
+    protected const string OBJECT_SERVICE = 'components/ILIAS/ILIASObject';
+    protected const string TRACKING_SERVICE = 'components/ILIAS/Tracking';
+    protected const string CERTIFICATE_SERVICE = 'components/ILIAS/Certificate';
+    protected const string EVENT_UPDATE_PASSWORD = 'passwordChanged';
+    protected const string EVENT_CERTIFICATE_ISSUED = 'certificateIssued';
+    protected const string EVENT_DELETE_USER = 'deleteUser';
+    protected const string EVENT_AFTER_CLONING = 'afterCloning';
+    protected const string EVENT_AFTER_CLONING_DEPENDENCIES = 'afterCloningDependencies';
+    protected const string EVENT_UPDATE_STATUS = 'updateStatus';
+    protected const string EVENT_PASSED_COURSE = 'participantHasPassedCourse';
+    protected const string EVENT_ADD_PARTICIPANT = 'addParticipant';
+    protected const string EVENT_ASSIGN_USER = 'assignUser';
 
     protected static ?ilVedaConnectorPlugin $instance;
     protected ilComponentFactory $component_factory;
@@ -64,7 +66,7 @@ class ilVedaConnectorPlugin extends ilCronHookPlugin implements ilAppEventListen
         ];
     }
 
-    public function getCronJobInstance(string $jobId) : ilCronJob
+    public function getCronJobInstance(string $jobId) : CronJob
     {
         return match ($jobId) {
             ilVedaConnectorFastCronJob::JOB_ID => new ilVedaConnectorFastCronJob(),

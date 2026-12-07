@@ -38,13 +38,13 @@ use Leifos\VedaConnector\I\Settings\Name as SettingsName;
 
 class CourseStandardImport implements CourseStandardImportInterface
 {
-    protected const CP_INFO_AUSBILDUNGSGANG = 1;
-    protected const CP_INFO_AUSBILDUNGSZUG = 2;
-    protected const CP_INFO_NAME = 3;
-    protected const CP_INFO_ELEARNING_MASTER_COURSE = 4;
-    protected const CP_INFO_ELEARNING_COURSE = 5;
-    protected const COPY_ACTION_COPY = 'COPY';
-    protected const COPY_ACTION_LINK = 'LINK';
+    protected const int CP_INFO_AUSBILDUNGSGANG = 1;
+    protected const int CP_INFO_AUSBILDUNGSZUG = 2;
+    protected const int CP_INFO_NAME = 3;
+    protected const int CP_INFO_ELEARNING_MASTER_COURSE = 4;
+    protected const int CP_INFO_ELEARNING_COURSE = 5;
+    protected const string COPY_ACTION_COPY = 'COPY';
+    protected const string COPY_ACTION_LINK = 'LINK';
 
     public function __construct(
         protected ilObjUser $user,

@@ -35,8 +35,8 @@ use Leifos\VedaConnector\I\Utils\HandlerInterface as UtilsInterface;
 
 readonly class Handler implements HandlerInterface
 {
-    protected const REMOTE_SESSION_TYPE = 'Präsenz';
-    protected const REMOTE_EXERCISE_TYPE = 'Selbstlernen';
+    protected const string REMOTE_SESSION_TYPE = 'Präsenz';
+    protected const string REMOTE_EXERCISE_TYPE = 'Selbstlernen';
 
     public function __construct(
         protected CourseImportAdapterInterface $course_import_adapter,

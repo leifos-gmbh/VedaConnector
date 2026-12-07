@@ -283,133 +283,159 @@ while ($row = $result->fetchAssoc()) {
 }
 
 # Create udf fields that do not exist
+$prefix = 'vedaimp';
+$uuid_factory = new ILIAS\Data\UUID\Factory();
 foreach ($remaining_udf_field_names as $field_name) {
     $next_id = null;
     switch ($field_name) {
         case 'supervisor':
-            $next_id = $ilDB->nextId('udf_definition');
+            $next_id = $uuid_factory->uuid4AsString();
             $ilDB->insert('udf_definition', [
-                    'field_id' => ['integer', $next_id],
+                    'field_id' => ['text', $next_id],
                     'field_name' => ['text', 'Aufsichtsperson'],
-                    'field_type' => ['integer', 1],
+                    'field_type' => ['text', 'ILIAS\User\Profile\Fields\Custom\Text'],
                     'field_values' => ['clob',  'a:0:{}'],
-                    'visible' => ['integer', 1],
-                    'changeable' => ['integer', 0],
+                    'section' => ['text', 'personal_data'],
+            ]);
+            $ilDB->insert('usr_field_config', [
+                    'field_id' => ['text', $next_id],
+                    'visible_in_registration' => ['integer', 0],
+                    'visible_to_user' => ['integer', 1],
+                    'visible_in_lua' => ['integer', 1],
+                    'visible_in_crss' => ['integer', 1],
+                    'visible_in_grps' => ['integer', 1],
+                    'visible_in_prgs' => ['integer', 0],
+                    'changeable_by_user' => ['integer', 0],
+                    'changeable_in_lua' => ['integer', 1],
                     'required' => ['integer', 0],
-                    'searchable' => ['integer', 1],
                     'export' => ['integer', 1],
-                    'course_export' => ['integer', 1],
-                    'registration_visible' => ['integer', 0],
-                    'visible_lua' => ['integer', 1],
-                    'changeable_lua' => ['integer', 1],
-                    'group_export' => ['integer', 1],
-                    'certificate' => ['integer', 0],
-                    'prg_export' => ['integer', 0]
+                    'searchable' => ['integer', 1],
+                    'available_in_certs' => ['integer', 0],
             ]);
             break;
         case 'supervisor_mail':
-            $next_id = $ilDB->nextId('udf_definition');
+            $next_id = $uuid_factory->uuid4AsString();
             $ilDB->insert('udf_definition', [
-                    'field_id' => ['integer', $next_id],
+                    'field_id' => ['text', $next_id],
                     'field_name' => ['text', 'Aufsichtsperson e-Mail'],
-                    'field_type' => ['integer', 1],
+                    'field_type' => ['text', 'ILIAS\User\Profile\Fields\Custom\Text'],
                     'field_values' => ['clob',  'a:0:{}'],
-                    'visible' => ['integer', 1],
-                    'changeable' => ['integer', 0],
+                    'section' => ['text', 'personal_data'],
+            ]);
+            $ilDB->insert('usr_field_config', [
+                    'field_id' => ['text', $next_id],
+                    'visible_in_registration' => ['integer', 0],
+                    'visible_to_user' => ['integer', 1],
+                    'visible_in_lua' => ['integer', 1],
+                    'visible_in_crss' => ['integer', 1],
+                    'visible_in_grps' => ['integer', 1],
+                    'visible_in_prgs' => ['integer', 0],
+                    'changeable_by_user' => ['integer', 0],
+                    'changeable_in_lua' => ['integer', 1],
                     'required' => ['integer', 0],
-                    'searchable' => ['integer', 1],
                     'export' => ['integer', 1],
-                    'course_export' => ['integer', 1],
-                    'registration_visible' => ['integer', 0],
-                    'visible_lua' => ['integer', 1],
-                    'changeable_lua' => ['integer', 1],
-                    'group_export' => ['integer', 1],
-                    'certificate' => ['integer', 0],
-                    'prg_export' => ['integer', 0]
+                    'searchable' => ['integer', 1],
+                    'available_in_certs' => ['integer', 0],
             ]);
             break;
         case 'member_id':
-            $next_id = $ilDB->nextId('udf_definition');
+            $next_id = $uuid_factory->uuid4AsString();
             $ilDB->insert('udf_definition', [
-                    'field_id' => ['integer', $next_id],
+                    'field_id' => ['text', $next_id],
                     'field_name' => ['text', 'Mitgliedsnummer'],
-                    'field_type' => ['integer', 1],
+                    'field_type' => ['text', 'ILIAS\User\Profile\Fields\Custom\Text'],
                     'field_values' => ['clob',  'a:0:{}'],
-                    'visible' => ['integer', 1],
-                    'changeable' => ['integer', 0],
+                    'section' => ['text', 'personal_data'],
+            ]);
+            $ilDB->insert('usr_field_config', [
+                    'field_id' => ['text', $next_id],
+                    'visible_in_registration' => ['integer', 0],
+                    'visible_to_user' => ['integer', 1],
+                    'visible_in_lua' => ['integer', 1],
+                    'visible_in_crss' => ['integer', 1],
+                    'visible_in_grps' => ['integer', 1],
+                    'visible_in_prgs' => ['integer', 0],
+                    'changeable_by_user' => ['integer', 0],
+                    'changeable_in_lua' => ['integer', 1],
                     'required' => ['integer', 0],
-                    'searchable' => ['integer', 1],
                     'export' => ['integer', 1],
-                    'course_export' => ['integer', 1],
-                    'registration_visible' => ['integer', 0],
-                    'visible_lua' => ['integer', 1],
-                    'changeable_lua' => ['integer', 1],
-                    'group_export' => ['integer', 1],
-                    'certificate' => ['integer', 0],
-                    'prg_export' => ['integer', 0]
+                    'searchable' => ['integer', 1],
+                    'available_in_certs' => ['integer', 0],
             ]);
             break;
         case 'tutor_id':
-            $next_id = $ilDB->nextId('udf_definition');
+            $next_id = $uuid_factory->uuid4AsString();
             $ilDB->insert('udf_definition', [
-                    'field_id' => ['integer', $next_id],
+                    'field_id' => ['text', $next_id],
                     'field_name' => ['text', 'Dozenten-ID'],
-                    'field_type' => ['integer', 1],
+                    'field_type' => ['text', 'ILIAS\User\Profile\Fields\Custom\Text'],
                     'field_values' => ['clob',  'a:0:{}'],
-                    'visible' => ['integer', 1],
-                    'changeable' => ['integer', 0],
+                    'section' => ['text', 'personal_data'],
+            ]);
+            $ilDB->insert('usr_field_config', [
+                    'field_id' => ['text', $next_id],
+                    'visible_in_registration' => ['integer', 0],
+                    'visible_to_user' => ['integer', 1],
+                    'visible_in_lua' => ['integer', 0],
+                    'visible_in_crss' => ['integer', 0],
+                    'visible_in_grps' => ['integer', 0],
+                    'visible_in_prgs' => ['integer', 0],
+                    'changeable_by_user' => ['integer', 0],
+                    'changeable_in_lua' => ['integer', 0],
                     'required' => ['integer', 0],
-                    'searchable' => ['integer', 0],
                     'export' => ['integer', 0],
-                    'course_export' => ['integer', 0],
-                    'registration_visible' => ['integer', 0],
-                    'visible_lua' => ['integer', 0],
-                    'changeable_lua' => ['integer', 0],
-                    'group_export' => ['integer', 0],
-                    'certificate' => ['integer', 0],
-                    'prg_export' => ['integer', 0]
+                    'searchable' => ['integer', 0],
+                    'available_in_certs' => ['integer', 0],
             ]);
             break;
         case 'companion_id':
-            $next_id = $ilDB->nextId('udf_definition');
+            $next_id = $uuid_factory->uuid4AsString();
             $ilDB->insert('udf_definition', [
-                    'field_id' => ['integer', $next_id],
+                    'field_id' => ['text', $next_id],
                     'field_name' => ['text', 'Lernbegleiter-ID'],
-                    'field_type' => ['integer', 1],
+                    'field_type' => ['text', 'ILIAS\User\Profile\Fields\Custom\Text'],
                     'field_values' => ['clob',  'a:0:{}'],
-                    'visible' => ['integer', 1],
-                    'changeable' => ['integer', 0],
+                    'section' => ['text', 'personal_data'],
+            ]);
+            $ilDB->insert('usr_field_config', [
+                    'field_id' => ['text', $next_id],
+                    'visible_in_registration' => ['integer', 0],
+                    'visible_to_user' => ['integer', 1],
+                    'visible_in_lua' => ['integer', 0],
+                    'visible_in_crss' => ['integer', 0],
+                    'visible_in_grps' => ['integer', 0],
+                    'visible_in_prgs' => ['integer', 0],
+                    'changeable_by_user' => ['integer', 0],
+                    'changeable_in_lua' => ['integer', 0],
                     'required' => ['integer', 0],
-                    'searchable' => ['integer', 0],
                     'export' => ['integer', 0],
-                    'course_export' => ['integer', 0],
-                    'registration_visible' => ['integer', 0],
-                    'visible_lua' => ['integer', 0],
-                    'changeable_lua' => ['integer', 0],
-                    'group_export' => ['integer', 0],
-                    'certificate' => ['integer', 0],
-                    'prg_export' => ['integer', 0]
+                    'searchable' => ['integer', 0],
+                    'available_in_certs' => ['integer', 0],
             ]);
             break;
         case 'supervisor_id':
-            $next_id = $ilDB->nextId('udf_definition');
+            $next_id = $uuid_factory->uuid4AsString();
             $ilDB->insert('udf_definition', [
-                    'field_id' => ['integer', $next_id],
+                    'field_id' => ['text', $next_id],
                     'field_name' => ['text', 'Aufsichtsperson-ID'],
-                    'field_type' => ['integer', 1],
+                    'field_type' => ['text', 'ILIAS\User\Profile\Fields\Custom\Text'],
                     'field_values' => ['clob',  'a:0:{}'],
-                    'visible' => ['integer', 1],
-                    'changeable' => ['integer', 0],
+                    'section' => ['text', 'personal_data'],
+            ]);
+            $ilDB->insert('usr_field_config', [
+                    'field_id' => ['text', $next_id],
+                    'visible_in_registration' => ['integer', 0],
+                    'visible_to_user' => ['integer', 1],
+                    'visible_in_lua' => ['integer', 0],
+                    'visible_in_crss' => ['integer', 0],
+                    'visible_in_grps' => ['integer', 0],
+                    'visible_in_prgs' => ['integer', 0],
+                    'changeable_by_user' => ['integer', 0],
+                    'changeable_in_lua' => ['integer', 0],
                     'required' => ['integer', 0],
-                    'searchable' => ['integer', 0],
                     'export' => ['integer', 0],
-                    'course_export' => ['integer', 0],
-                    'registration_visible' => ['integer', 0],
-                    'visible_lua' => ['integer', 0],
-                    'changeable_lua' => ['integer', 0],
-                    'group_export' => ['integer', 0],
-                    'certificate' => ['integer', 0],
-                    'prg_export' => ['integer', 0]
+                    'searchable' => ['integer', 0],
+                    'available_in_certs' => ['integer', 0],
             ]);
             break;
     }
@@ -419,7 +445,7 @@ foreach ($remaining_udf_field_names as $field_name) {
     $ilDB->insert('settings', [
             'module' => ['text', 'vedaimp'],
             'keyword' => ['text', $field_name],
-            'value' => ['text', '' . $next_id]
+            'value' => ['text', $next_id]
     ]);
 }
 ?>
@@ -627,12 +653,14 @@ if (!$ilDB->tableExists('cron_crnhk_vedaimp_snd')) {
 
 <#17>
 <?php
-if ($ilDB->tableExists('cron_crnhk_vedaimp_snd')) {
+if ($ilDB->tableExists('cron_crnhk_vedaimp_snd') && !$ilDB->tableColumnExists('cron_crnhk_vedaimp_snd', 'crs_id')) {
     $ilDB->addTableColumn('cron_crnhk_vedaimp_snd', 'crs_id', [
             'type'		=> ilDBConstants::T_INTEGER,
             'length'	=> 8,
             'notnull'	=> true
     ]);
+}
+if ($ilDB->tableExists('cron_crnhk_vedaimp_snd') && !$ilDB->tableColumnExists('cron_crnhk_vedaimp_snd', 'participant_id')) {
     $ilDB->addTableColumn('cron_crnhk_vedaimp_snd', 'participant_id', [
             'type'		=> ilDBConstants::T_INTEGER,
             'length'	=> 8,

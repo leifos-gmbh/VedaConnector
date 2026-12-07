@@ -20,6 +20,7 @@ declare(strict_types=1);
 
 use ILIAS\HTTP\Services;
 use ILIAS\Refinery\Factory as RefineryFactory;
+use ILIAS\UICore\GlobalTemplate;
 use Leifos\VedaConnector\Factory as VedaFactory;
 use Leifos\VedaConnector\I\FactoryInterface as VedaFactoryInterface;
 use Leifos\VedaConnector\I\ImporterInterface as ImporterInterface;
@@ -31,14 +32,14 @@ use Leifos\VedaConnector\InputFields\RefIdNumber;
  */
 class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
 {
-    protected const TAB_SETTINGS = 'settings';
-    protected const TAB_CREDENTIALS = 'credentials';
-    protected const TAB_IMPORT = 'import';
+    protected const string TAB_SETTINGS = 'settings';
+    protected const string TAB_CREDENTIALS = 'credentials';
+    protected const string TAB_IMPORT = 'import';
 
-    protected const SUBTAB_IMPORT = 'import';
-    protected const SUBTAB_IMPORT_USR = 'import_usr';
-    protected const SUBTAB_IMPORT_CRS = 'import_crs';
-    protected const SUBTAB_PDFSEND_STATUS = 'pdfsend_status';
+    protected const string SUBTAB_IMPORT = 'import';
+    protected const string SUBTAB_IMPORT_USR = 'import_usr';
+    protected const string SUBTAB_IMPORT_CRS = 'import_crs';
+    protected const string SUBTAB_PDFSEND_STATUS = 'pdfsend_status';
 
     private ilToolbarGUI $toolbar;
     private ilLanguage $lng;
@@ -335,7 +336,7 @@ class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
                 $settings->writeBool(Name::MAIL_ACTIVE, (bool) $form->getInput('mail_active'));
                 $settings->write(Name::MAIL_TARGETS, (string) $form->getInput('mail_targets'));
                 $this->tpl->setOnScreenMessage(
-                    ilGlobalTemplateInterface::MESSAGE_TYPE_SUCCESS,
+                    GlobalTemplate::MESSAGE_TYPE_SUCCESS,
                     $this->veda_factory->lang()->handler()->iliasTxt('settings_saved'),
                     true
                 );
@@ -347,7 +348,7 @@ class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
             $this->veda_factory->logger()->handler()->error('Configuration error: ' . $error);
         }
         $form->setValuesByPost();
-        $this->tpl->setOnScreenMessage(ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE, $error);
+        $this->tpl->setOnScreenMessage(GlobalTemplate::MESSAGE_TYPE_FAILURE, $error);
         $this->configure($form);
     }
 
@@ -465,7 +466,7 @@ class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
                 $settings->write(Name::ADD_HEADER_NAME, (string) $form->getInput('add_header_name'));
                 $settings->write(Name::ADD_HEADER_VALUE, (string) $form->getInput('add_header_value'));
                 $this->tpl->setOnScreenMessage(
-                    ilGlobalTemplateInterface::MESSAGE_TYPE_SUCCESS,
+                    GlobalTemplate::MESSAGE_TYPE_SUCCESS,
                     $this->veda_factory->lang()->handler()->pluginTxt('settings_saved'),
                     true
                 );
@@ -477,7 +478,7 @@ class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
             $this->veda_factory->logger()->handler()->error('Error saving credentials: ' . $error);
         }
         $form->setValuesByPost();
-        $this->tpl->setOnScreenMessage(ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE, $error);
+        $this->tpl->setOnScreenMessage(GlobalTemplate::MESSAGE_TYPE_FAILURE, $error);
         $this->credentials($form);
     }
 
@@ -595,7 +596,7 @@ class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
         $form = $this->initImportForm();
         if (!$form->checkInput()) {
             $this->tpl->setOnScreenMessage(
-                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                GlobalTemplate::MESSAGE_TYPE_FAILURE,
                 $this->veda_factory->lang()->handler()->iliasTxt('err_check_input')
             );
             $this->import($form);
@@ -633,14 +634,14 @@ class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
             $this->veda_factory->logger()->handler()->logStack(ilLogLevel::WARNING);
             $this->veda_factory->logger()->handler()->warning('Import failed with message: ' . $e->getMessage());
             $this->tpl->setOnScreenMessage(
-                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                GlobalTemplate::MESSAGE_TYPE_FAILURE,
                 'Import failed with message: ' . $e->getMessage()
             );
             $this->import($form);
             return;
         }
         $this->tpl->setOnScreenMessage(
-            ilGlobalTemplateInterface::MESSAGE_TYPE_SUCCESS,
+            GlobalTemplate::MESSAGE_TYPE_SUCCESS,
             $this->veda_factory->lang()->handler()->pluginTxt('success_import')
         );
         $form->setValuesByPost();
@@ -728,12 +729,12 @@ class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
     {
         if ($this->veda_factory->api()->handler()->testConnection()) {
             $this->tpl->setOnScreenMessage(
-                ilGlobalTemplateInterface::MESSAGE_TYPE_SUCCESS,
+                GlobalTemplate::MESSAGE_TYPE_SUCCESS,
                 $this->veda_factory->lang()->handler()->pluginTxt('success_api_connect')
             );
         } else {
             $this->tpl->setOnScreenMessage(
-                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                GlobalTemplate::MESSAGE_TYPE_FAILURE,
                 'API Connection Failed'
             );
         }
@@ -756,19 +757,19 @@ class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
             );
             if (stristr($session_token, '::') === false) {
                 $this->tpl->setOnScreenMessage(
-                    ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                    GlobalTemplate::MESSAGE_TYPE_FAILURE,
                     $this->veda_factory->lang()->handler()->pluginTxt('connection_failure_soap')
                 );
                 $this->credentials();
                 return;
             }
             $this->tpl->setOnScreenMessage(
-                ilGlobalTemplateInterface::MESSAGE_TYPE_SUCCESS,
+                GlobalTemplate::MESSAGE_TYPE_SUCCESS,
                 $this->veda_factory->lang()->handler()->pluginTxt('connection_success_soap') . ' session_token: ' . $session_token
             );
         } else {
             $this->tpl->setOnScreenMessage(
-                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                GlobalTemplate::MESSAGE_TYPE_FAILURE,
                 $this->veda_factory->lang()->handler()->pluginTxt('connection_failure_soap')
             );
         }
@@ -809,7 +810,7 @@ class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
         );
         if ($oid === '' || $login === '') {
             $this->tpl->setOnScreenMessage(
-                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                GlobalTemplate::MESSAGE_TYPE_FAILURE,
                 $this->veda_factory->lang()->handler()->iliasTxt('err_check_input'),
                 true
             );
@@ -827,7 +828,7 @@ class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
             $msg = 'Migration failed: ' . (is_null($obj_id_from_login) ? 'user does not exist' : 'user already imported');
             $this->veda_factory->logger()->handler()->warning($msg);
             $this->tpl->setOnScreenMessage(
-                ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+                GlobalTemplate::MESSAGE_TYPE_FAILURE,
                 $this->veda_factory->lang()->handler()->iliasTxt('err_check_input'),
                 true
             );
@@ -840,7 +841,7 @@ class ilVedaConnectorConfigGUI extends ilPluginConfigGUI
             ->withImportStatusFailed(false);
         $user_repo->update($status);
         $this->tpl->setOnScreenMessage(
-            ilGlobalTemplateInterface::MESSAGE_TYPE_SUCCESS,
+            GlobalTemplate::MESSAGE_TYPE_SUCCESS,
             $this->veda_factory->lang()->handler()->pluginTxt('migrated_account'),
             true
         );

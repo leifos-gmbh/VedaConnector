@@ -4,7 +4,7 @@ namespace Leifos\VedaConnector\I\Settings;
 
 interface HandlerInterface
 {
-    public const SETTING_MODULE = 'vedaimp';
+    public const string SETTING_MODULE = 'vedaimp';
 
     public function hasSettingsForConnectionTest(): bool;
 

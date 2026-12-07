@@ -8,7 +8,7 @@ use Leifos\VedaConnector\I\TrainingProgramModules\DB\Element\HandlerInterface as
 
 interface HandlerInterface
 {
-    public const TABLE_NAME = 'cron_crnhk_vedaimp_seg';
+    public const string TABLE_NAME = 'cron_crnhk_vedaimp_seg';
 
     public function update(
         TrainingProgramModulesDBElementInterface $element

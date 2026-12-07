@@ -36,8 +36,8 @@ use Leifos\VedaConnector\I\UserStatus\DB\HandlerInterface as UserStatusDBInterfa
 
 class UserImport implements UserImportInterface
 {
-    protected const AUTH_MODE = 'local';
-    protected const ERR_LOGIN_EXIST_MSG = 'Ein ILIAS-Benutzerkonto mit dem Namen %s existiert bereits.';
+    protected const string AUTH_MODE = 'local';
+    protected const string ERR_LOGIN_EXIST_MSG = 'Ein ILIAS-Benutzerkonto mit dem Namen %s existiert bereits.';
 
     /**
      * @var Organisation[]

@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
-use ILIAS\Cron\Schedule\CronJobScheduleType as CronJobScheduleType;
+use ILIAS\Cron\CronJob;
+use ILIAS\Cron\Job\JobManager;
+use ILIAS\Cron\Job\Schedule\JobScheduleType;
+use ILIAS\Cron\Job\JobResult;
 use Leifos\VedaConnector\Exception\ImporterLocked as ImporterLockedException;
 use Leifos\VedaConnector\Factory as VedaFactory;
 use Leifos\VedaConnector\I\FactoryInterface as VedaFactoryInterface;
@@ -13,9 +16,9 @@ use Leifos\VedaConnector\I\Settings\Name;
 /**
  * @ilCtrl_isCalledBy ilVedaConnectorCronJob: ilObjComponentSettingsGUI
  */
-class ilVedaConnectorFastCronJob extends ilCronJob
+class ilVedaConnectorFastCronJob extends CronJob
 {
-    public const JOB_ID = 'vedaimp_fast';
+    public const string JOB_ID = 'vedaimp_fast';
     protected VedaFactoryInterface $veda_factory;
 
     public function __construct()
@@ -38,9 +41,9 @@ class ilVedaConnectorFastCronJob extends ilCronJob
         return $this->veda_factory->plugin()->txt('cron_job_fast_info');
     }
 
-    public function getDefaultScheduleType() : CronJobScheduleType
+    public function getDefaultScheduleType() : JobScheduleType
     {
-        return CronJobScheduleType::SCHEDULE_TYPE_IN_MINUTES;;
+        return JobScheduleType::IN_MINUTES;;
     }
 
     public function getDefaultScheduleValue() : int
@@ -63,9 +66,9 @@ class ilVedaConnectorFastCronJob extends ilCronJob
         return false;
     }
 
-    public function run() : ilCronJobResult
+    public function run() : JobResult
     {
-        $result = new ilCronJobResult();
+        $result = new JobResult();
         try {
             $this->veda_factory->importer()->import(
                 ilVedaImporterInterface::IMPORT_TYPE_UNDEFINED,
@@ -77,14 +80,14 @@ class ilVedaConnectorFastCronJob extends ilCronJob
             );
             $this->veda_factory->settings()->handler()->writeInt(Name::CRON_LAST_EXECUTION, time());
             $this->veda_factory->mail()->handler()->sendStatus();
-            $result->setStatus(ilCronJobResult::STATUS_OK);
+            $result->setStatus(JobResult::STATUS_OK);
         } catch (ImporterLockedException $e) {
             // Ignore this lock exception, since the main cron job might be running.
-            $result->setStatus(ilCronJobResult::STATUS_NO_ACTION);
+            $result->setStatus(JobResult::STATUS_NO_ACTION);
             $result->setMessage('Cronjob locked');
             $this->veda_factory->logger()->handler()->info('Cronjob locked');
         } catch (Exception $e) {
-            $result->setStatus(ilCronJobResult::STATUS_CRASHED);
+            $result->setStatus(JobResult::STATUS_CRASHED);
             $result->setMessage($e->getMessage());
             $this->veda_factory->logger()->handler()->warning('Cron update failed with message: ' . $e->getMessage());
         }

@@ -32,6 +32,7 @@ use Leifos\VedaConnector\I\Logger\HandlerInterface as LoggerInterface;
 use Leifos\VedaConnector\I\Mail\DB\Element\Type as MailType;
 use Leifos\VedaConnector\I\MDClaiming\DB\HandlerInterface as MDClaimingDBInterface;
 use Leifos\VedaConnector\I\Settings\HandlerInterface as SettingsInterface;
+use Leifos\VedaConnector\I\Settings\Name;
 use Leifos\VedaConnector\I\Settings\Name as SettingsName;
 use Leifos\VedaConnector\I\UDF\DB\HandlerInterface as UDFDBInterface;
 use Leifos\VedaConnector\I\UserStatus\DB\Element\Status as UserStatus;
@@ -39,9 +40,9 @@ use Leifos\VedaConnector\I\Utils\HandlerInterface as UtilsInterface;
 
 class MemberImport implements MemberImportInterface
 {
-    protected const REGULAR = 'REGULAER';
+    protected const string REGULAR = 'REGULAER';
 
-    protected const TEMPORARY = 'TEMPORAER';
+    protected const string TEMPORARY = 'TEMPORAER';
 
     public function __construct(
         protected LoggerInterface $logger,
@@ -240,10 +241,10 @@ class MemberImport implements MemberImportInterface
                 $this->logger->warning('Found invalid tutor: ' . $tutor_id);
                 continue;
             }
-            $udf_data = $tutor->getUserDefinedData();
-            $tutor_oid = $udf_data['f_' . $this->settings->read(SettingsName::UDF_TUTOR_ID)] ?? '';
-            $companion_oid = $udf_data['f_' . $this->settings->read(SettingsName::UDF_COMPANION_ID)] ?? '';
-            $supervisor_oid = $udf_data['f_' . $this->settings->read(SettingsName::UDF_SUPERVISOR_ID)] ?? '';
+
+            $tutor_oid = $tutor->getProfileData()->getAdditionalFieldByIdentifier($this->settings->read(SettingsName::UDF_TUTOR_ID)) ?? '';
+            $companion_oid = $tutor->getProfileData()->getAdditionalFieldByIdentifier($this->settings->read(SettingsName::UDF_COMPANION_ID)) ?? '';
+            $supervisor_oid = $tutor->getProfileData()->getAdditionalFieldByIdentifier($this->settings->read(SettingsName::UDF_SUPERVISOR_ID)) ?? '';
 
             if (!$tutor_oid && !$companion_oid && !$supervisor_oid) {
                 $this->logger->debug('Ignoring tutor without tutor_oid: ' . $tutor->getLogin());

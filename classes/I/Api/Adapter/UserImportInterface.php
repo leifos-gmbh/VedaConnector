@@ -8,8 +8,8 @@ use Leifos\VedaConnector\I\Api\ELearningPlattform\Collections\ParticipantsInterf
 
 interface UserImportInterface
 {
-    public const IMPORT_MODE_STANDARD = 0;
-    public const IMPORT_MODE_SIFA = 1;
+    public const int IMPORT_MODE_STANDARD = 0;
+    public const int IMPORT_MODE_SIFA = 1;
 
     public function import(
         ParticipantsInterface $participants,
