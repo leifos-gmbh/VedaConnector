@@ -32,8 +32,6 @@ class Factory implements FactoryInterface
     {
         return new Handler(
             $this->dataRetrieval(),
-            $this->user,
-            $this->data_factory,
             $this->ui_services,
             $this->lang_factory->handler(),
             $this->http_services
@@ -47,6 +45,8 @@ class Factory implements FactoryInterface
             $this->pdf_send_status_db_key_factory,
             $this->ui_services,
             $this->lang_factory->handler(),
+            $this->data_factory,
+            $this->user
         );
     }
 }

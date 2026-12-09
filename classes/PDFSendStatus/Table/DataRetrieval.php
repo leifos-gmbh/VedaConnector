@@ -5,12 +5,15 @@ declare(strict_types=1);
 namespace Leifos\VedaConnector\PDFSendStatus\Table;
 
 use Generator;
+use ilCalendarSettings;
+use ILIAS\Data\Factory as DataFactory;
 use ILIAS\Data\Order;
 use ILIAS\Data\Range;
 use ILIAS\DI\UIServices as UIServices;
 use ILIAS\UI\Component\Symbol\Icon\Icon as IconInterface;
 use ILIAS\UI\Component\Table\DataRowBuilder;
 use ILIAS\UI\Implementation\Component\Symbol\Icon\Icon;
+use ilObjUser;
 use ilUtil;
 use Leifos\VedaConnector\I\Lang\HandlerInterface as LangInterface;
 use Leifos\VedaConnector\I\PDFSendStatus\DB\Element\PassedStatus;
@@ -26,7 +29,9 @@ class DataRetrieval implements DataRetrievalInterface
         protected PDFSendStatusDBInterface $pdf_send_status_db,
         protected PDFSendStatusDBKeyFactoryInterface $pdf_send_status_db_key_factory,
         protected UIServices $ui_services,
-        protected LangInterface $lang
+        protected LangInterface $lang,
+        protected DataFactory $data_factory,
+        protected ilObjUser $user
     ) {
     }
 
@@ -39,6 +44,11 @@ class DataRetrieval implements DataRetrievalInterface
         mixed $filter_data,
         mixed $additional_parameters
     ): Generator {
+        if ((int) $this->user->getTimeFormat() === ilCalendarSettings::TIME_FORMAT_12) {
+            $format = $this->data_factory->dateFormat()->withTime12($this->user->getDateFormat());
+        } else {
+            $format = $this->data_factory->dateFormat()->withTime24($this->user->getDateFormat());
+        }
         $key = $this->pdf_send_status_db_key_factory->handler()
             ->withRange($range)
             ->withOrder(
@@ -60,9 +70,9 @@ class DataRetrieval implements DataRetrievalInterface
                     PDFSendStatusTableInterface::TABLE_COL_COURSE_OID => $element->getCourseOid(),
                     PDFSendStatusTableInterface::TABLE_COL_PARTICIPANT_OID => $element->getParticipantOId(),
                     PDFSendStatusTableInterface::TABLE_COL_SEND_STATUS => $this->getSendStatusIcon($element->getSendStatus()),
-                    PDFSendStatusTableInterface::TABLE_COL_SEND_DATE => $element->getSendDate(),
+                    PDFSendStatusTableInterface::TABLE_COL_SEND_DATE => $element->getSendDate()?->format('Y-m-d') ?? '',
                     PDFSendStatusTableInterface::TABLE_COL_PASSED_STATUS => $this->getPassedStatusIcon($element->getPassedStatus()),
-                    PDFSendStatusTableInterface::TABLE_COL_PASSED_DATE => $element->getPassedDate(),
+                    PDFSendStatusTableInterface::TABLE_COL_PASSED_DATE => $element->getPassedDate()?->format('Y-m-d') ?? '',
                     PDFSendStatusTableInterface::TABLE_COL_ERROR_CODE => $element->getErrorCode()->value,
                 ]
             );

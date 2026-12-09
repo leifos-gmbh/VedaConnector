@@ -20,8 +20,6 @@ class Handler implements HandlerInterface
 
     public function __construct(
         protected DataRetrievalInterface $data_retrieval,
-        protected ilObjUser $user,
-        protected DataFactory $data_factory,
         protected UIServices $ui_services,
         protected LangInterface $lang,
         protected HTTPServices $http_services
@@ -30,11 +28,6 @@ class Handler implements HandlerInterface
 
     protected function getColumns(): array
     {
-        if ((int) $this->user->getTimeFormat() === ilCalendarSettings::TIME_FORMAT_12) {
-            $format = $this->data_factory->dateFormat()->withTime12($this->user->getDateFormat());
-        } else {
-            $format = $this->data_factory->dateFormat()->withTime24($this->user->getDateFormat());
-        }
         $columns = [
             HandlerInterface::TABLE_COL_COURSE_OID => $this->ui_services->factory()->table()->column()->text(
                 $this->lang->pluginTxt(HandlerInterface::LNG_TABLE_COL_COURSE_OID)
@@ -42,29 +35,22 @@ class Handler implements HandlerInterface
                 ->withHighlight(true),
             HandlerInterface::TABLE_COL_PARTICIPANT_OID => $this->ui_services->factory()->table()->column()->text(
                 $this->lang->pluginTxt(HandlerInterface::LNG_TABLE_COL_PARTICIPANT_OID)
-            )
-                ->withHighlight(true),
+            ),
             HandlerInterface::TABLE_COL_PASSED_STATUS => $this->ui_services->factory()->table()->column()->statusIcon(
                 $this->lang->pluginTxt(HandlerInterface::LNG_TABLE_COL_PASSED_STATUS)
-            )
-                ->withHighlight(true),
-            HandlerInterface::TABLE_COL_PASSED_DATE => $this->ui_services->factory()->table()->column()->date(
-                $this->lang->pluginTxt(HandlerInterface::LNG_TABLE_COL_PASSED_DATE),
-                $format
+            ),
+            HandlerInterface::TABLE_COL_PASSED_DATE => $this->ui_services->factory()->table()->column()->text(
+                $this->lang->pluginTxt(HandlerInterface::LNG_TABLE_COL_PASSED_DATE)
             ),
             HandlerInterface::TABLE_COL_SEND_STATUS => $this->ui_services->factory()->table()->column()->statusIcon(
                 $this->lang->pluginTxt(HandlerInterface::LNG_TABLE_COL_SEND_STATUS)
-            )
-                ->withHighlight(true),
-            HandlerInterface::TABLE_COL_SEND_DATE => $this->ui_services->factory()->table()->column()->date(
+            ),
+            HandlerInterface::TABLE_COL_SEND_DATE => $this->ui_services->factory()->table()->column()->text(
                 $this->lang->pluginTxt(HandlerInterface::LNG_TABLE_COL_SEND_DATE),
-                $format
-            )
-                ->withHighlight(true),
+            ),
             self::TABLE_COL_ERROR_CODE => $this->ui_services->factory()->table()->column()->number(
                 $this->lang->pluginTxt(self::LNG_TABLE_COL_ERROR_CODE)
             )
-                ->withHighlight(true)
         ];
         return $columns;
     }
