@@ -48,7 +48,7 @@ class Handler implements HandlerInterface
             HandlerInterface::TABLE_COL_SEND_DATE => $this->ui_services->factory()->table()->column()->text(
                 $this->lang->pluginTxt(HandlerInterface::LNG_TABLE_COL_SEND_DATE),
             ),
-            self::TABLE_COL_ERROR_CODE => $this->ui_services->factory()->table()->column()->number(
+            self::TABLE_COL_ERROR_CODE => $this->ui_services->factory()->table()->column()->text(
                 $this->lang->pluginTxt(self::LNG_TABLE_COL_ERROR_CODE)
             )
         ];

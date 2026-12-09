@@ -73,7 +73,7 @@ class DataRetrieval implements DataRetrievalInterface
                     PDFSendStatusTableInterface::TABLE_COL_SEND_DATE => $element->getSendDate()?->format('Y-m-d') ?? '',
                     PDFSendStatusTableInterface::TABLE_COL_PASSED_STATUS => $this->getPassedStatusIcon($element->getPassedStatus()),
                     PDFSendStatusTableInterface::TABLE_COL_PASSED_DATE => $element->getPassedDate()?->format('Y-m-d') ?? '',
-                    PDFSendStatusTableInterface::TABLE_COL_ERROR_CODE => $element->getErrorCode()->value,
+                    PDFSendStatusTableInterface::TABLE_COL_ERROR_CODE => $element->getErrorCode()->txt(),
                 ]
             );
         }
