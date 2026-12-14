@@ -51,7 +51,7 @@ readonly class Handler implements HandlerInterface
                 ->withSendStatus(SendStatus::from((int) ($row['status_send'] ?? SendStatus::NULL)))
                 ->withPassedStatus(PassedStatus::from((int) ($row['status_passed'] ?? PassedStatus::NULL)))
                 ->withErrorCode(ErrorCode::from((int) ($row['error_code'] ?? ErrorCode::NULL)))
-                ->withCourseId((int) ($row['course_id'] ?? -1))
+                ->withCourseId((int) ($row['crs_id'] ?? -1))
                 ->withParticipantId((int) ($row['participant_id'] ?? -1));
             $passed_date = $row['timestamp_passed'] ?? null;
             $send_data = $row['timestamp_send'] ?? null;
