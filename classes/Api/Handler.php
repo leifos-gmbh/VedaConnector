@@ -249,8 +249,8 @@ readonly class Handler implements HandlerInterface
             ->withErrorCode(ErrorCode::NO_ERROR)
             ->withPassedDate($passed_date)
             ->withPassedStatus(PassedStatus::PASSED)
-            ->withParticipantOId($veda_crs->getOid())
-            ->withCourseOId($veda_usr->getOid())
+            ->withParticipantOId($veda_usr->getOid())
+            ->withCourseOId($veda_crs->getOid())
             ->withCourseId($certificate->getObjId())
             ->withParticipantId($certificate->getUserId());
 
