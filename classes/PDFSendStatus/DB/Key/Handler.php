@@ -97,15 +97,15 @@ class Handler implements HandlerInterface
         }
         if (isset($this->send_statuses) && count($this->send_statuses) > 0) {
             $where .= strlen($where) > 0 ? " AND " : "";
-            $where .= $this->db->in(PDFSendDBInterface::FIELD_NAME_STATUS_SEND, $this->send_statuses, false, ilDBConstants::T_INTEGER);
+            $where .= $this->db->in(PDFSendDBInterface::FIELD_NAME_STATUS_SEND, array_map(fn(SendStatus $status) => $status->value, $this->send_statuses), false, ilDBConstants::T_INTEGER);
         }
         if (isset($this->passed_statuses) && count($this->passed_statuses) > 0) {
             $where .= strlen($where) > 0 ? " AND " : "";
-            $where .= $this->db->in(PDFSendDBInterface::FIELD_NAME_STATUS_PASSED, $this->passed_statuses, false, ilDBConstants::T_INTEGER);
+            $where .= $this->db->in(PDFSendDBInterface::FIELD_NAME_STATUS_PASSED, array_map(fn(PassedStatus $status) => $status->value, $this->passed_statuses), false, ilDBConstants::T_INTEGER);
         }
         if (isset($this->error_codes) && count($this->error_codes) > 0) {
             $where .= strlen($where) > 0 ? " AND " : "";
-            $where .= $this->db->in(PDFSendDBInterface::FIELD_NAME_ERROR_CODE, $this->error_codes, false, ilDBConstants::T_INTEGER);
+            $where .= $this->db->in(PDFSendDBInterface::FIELD_NAME_ERROR_CODE, array_map(fn(ErrorCode $code) => $code->value, $this->error_codes), false, ilDBConstants::T_INTEGER);
         }
         if (isset($this->send_date_lower_limit) && isset($this->send_date_upper_limit)) {
             $where .= strlen($where) > 0 ? " AND " : "";
